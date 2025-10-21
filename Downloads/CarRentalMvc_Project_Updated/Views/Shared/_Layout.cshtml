@@ -1,0 +1,40 @@
+@using Microsoft.AspNet.Identity
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - CarRentalMvc</title>
+    <link href="/Content/site.css" rel="stylesheet" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/">CarRentalMvc</a>
+            <nav>
+                <ul class="nav">
+                    <li>@Html.ActionLink("Home", "Index", "Home")</li>
+                    <li>@Html.ActionLink("Cars", "Index", "Cars")</li>
+                    <li>@Html.ActionLink("Rentals", "Index", "Rental")</li>
+                    <li>@Html.ActionLink("Reports", "Index", "Reports")</li>
+                </ul>
+            </nav>
+            <div class="auth">
+                @if (Request.IsAuthenticated)
+                {
+                    <span>Hello @User.Identity.GetUserName()</span> |
+                    @Html.ActionLink("Logout", "Logout", "Account")
+                } else {
+                    @Html.ActionLink("Login", "Login", "Account") | @Html.ActionLink("Register", "Register", "Account")
+                }
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="container">&copy; @System.DateTime.Now.Year - CarRentalMvc</div>
+    </footer>
+</body>
+</html>

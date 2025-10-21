@@ -1,0 +1,19 @@
+@model IEnumerable<CarRentalMvc.Models.Car>
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; ViewBag.Title = "Cars"; }
+<h2>Cars</h2>
+<p>@Html.ActionLink("Create New Car", "Create")</p>
+<table>
+    <tr><th>Make/Model</th><th>PricePerDay</th><th>License</th><th>Status</th><th>Actions</th></tr>
+    @foreach(var c in Model) {
+        <tr>
+            <td>@Html.Encode(c.MakeModel)</td>
+            <td>@c.PricePerDay</td>
+            <td>@Html.Encode(c.LicensePlate)</td>
+            <td>@c.Status</td>
+            <td>
+                @Html.ActionLink("Edit","Edit", new { id = c.Id }) |
+                @Html.ActionLink("Delete","Delete", new { id = c.Id })
+            </td>
+        </tr>
+    }
+</table>
